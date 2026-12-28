@@ -1,0 +1,98 @@
+/* Two-Fur | Winter Edition */
+
+html, body {
+    height: 100%;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    overflow: hidden;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+@media (min-width: 640px) {
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+}
+::-webkit-scrollbar-track { background: #07111F; }
+::-webkit-scrollbar-thumb { background: #3B6A8F; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #7DD3FC; }
+
+/* Calendar Cells */
+.calendar-cell {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+.calendar-cell:active, .calendar-cell:hover {
+    transform: scale(0.97);
+    box-shadow: 0 4px 16px rgba(125, 211, 252, 0.25);
+    border-color: #BAE6FD;
+    z-index: 10;
+}
+.calendar-cell.active {
+    border-color: #E0F2FE;
+    background: rgba(56, 189, 248, 0.24);
+    box-shadow: inset 0 0 0 1px #E0F2FE, 0 4px 16px rgba(56, 189, 248, 0.3);
+}
+
+/* Category Indicators */
+.indicator-stat { background-color: #38BDF8; box-shadow: 0 0 6px rgba(56, 189, 248, 0.7); }
+.indicator-school { background-color: #FB923C; box-shadow: 0 0 6px rgba(251, 146, 60, 0.6); }
+.indicator-adult { background-color: #FDE68A; box-shadow: 0 0 6px rgba(253, 230, 138, 0.6); }
+.indicator-global { background-color: #2DD4BF; box-shadow: 0 0 6px rgba(45, 212, 191, 0.65); }
+.indicator-election { background-color: #A78BFA; box-shadow: 0 0 6px rgba(167, 139, 250, 0.65); }
+.indicator-custom { background-color: #F472B6; box-shadow: 0 0 6px rgba(244, 114, 182, 0.65); }
+.indicator-moon { background-color: #F8FAFC; border: 1px solid #BAE6FD; }
+
+/* Winter Night Background: scattered snow over a cold sky */
+.bg-winter-pattern {
+    background-color: #07111F;
+    background-image:
+        radial-gradient(circle at 24px 38px, rgba(255, 255, 255, 0.5) 1.5px, transparent 2px),
+        radial-gradient(circle at 96px 112px, rgba(224, 242, 254, 0.35) 2px, transparent 2.5px),
+        radial-gradient(circle at 61px 17px, rgba(255, 255, 255, 0.3) 1px, transparent 1.5px),
+        radial-gradient(circle at 130px 71px, rgba(186, 230, 253, 0.3) 1px, transparent 1.5px),
+        linear-gradient(180deg, #07111F 0%, #0D2036 55%, #1B3B57 100%);
+    background-size: 137px 149px, 181px 167px, 89px 103px, 151px 127px, 100% 100%;
+}
+
+/* Frost Trim */
+.frost-bar {
+    height: 5px;
+    background: linear-gradient(90deg, #7DD3FC, #F8FAFC 25%, #BAE6FD 50%, #F8FAFC 75%, #7DD3FC);
+    box-shadow: 0 0 12px rgba(186, 230, 253, 0.45);
+}
+
+/* Glass Panels */
+.glass-panel {
+    background: rgba(15, 34, 56, 0.84);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(186, 230, 253, 0.18);
+}
+.glass-sidebar {
+    background: rgba(9, 22, 38, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+/* Mobile Details Sheet */
+@media (max-width: 1023px) {
+    #details-sidebar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 75vh;
+        max-height: 85vh;
+        transform: translateY(calc(100% - 72px));
+        transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+        border-top-left-radius: 1.5rem;
+        border-top-right-radius: 1.5rem;
+        border-top: 1px solid rgba(186, 230, 253, 0.35);
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.7);
+        z-index: 40;
+    }
+    #details-sidebar.sheet-expanded { transform: translateY(0%); }
+    #details-sidebar.sheet-hidden { transform: translateY(100%); }
+    #details-sidebar.dragging { transition: none !important; }
+}
